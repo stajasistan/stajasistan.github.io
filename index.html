@@ -3992,6 +3992,59 @@
       }
     }
 
+  
+    /* Compact Home Rotation Cards & Shorter Lecture Cards */
+    .rotation-entry-card {
+      padding: 15px 16px !important;
+      gap: 10px !important;
+    }
+    .rot-card-icon {
+      width: 42px !important;
+      height: 42px !important;
+      font-size: 1.3rem !important;
+    }
+    .rot-card-title {
+      font-size: 1.05rem !important;
+    }
+    .rot-card-sub {
+      font-size: 0.76rem !important;
+    }
+    .rotation-entry-card .mt-12 {
+      margin-top: 8px !important;
+    }
+
+    /* Sleeker, Shorter Lecture Cards (Fits More Topics Per Screen) */
+    .lecture-card {
+      padding: 11px 13px !important;
+      gap: 6px !important;
+    }
+    .lecture-card-title,
+    .lecture-card h3 {
+      font-size: 0.90rem !important;
+      line-height: 1.28 !important;
+      margin: 2px 0 0 !important;
+    }
+    .lecture-card-lecturer,
+    .lecture-card .text-muted {
+      font-size: 0.74rem !important;
+      margin: 0 !important;
+    }
+    .lecture-card .progress-track {
+      height: 5px !important;
+    }
+    .lecture-card .badge {
+      font-size: 0.68rem !important;
+      padding: 2px 7px !important;
+    }
+    .lecture-card .mt-12,
+    .lecture-card .mb-12 {
+      margin-top: 4px !important;
+      margin-bottom: 4px !important;
+    }
+    .lectures-grid {
+      gap: 9px !important;
+    }
+
   </style>
 </head>
 <body>
@@ -9635,12 +9688,16 @@
               return `
                 <button type="button" class="rotation-entry-card" data-enter-rotation="${cfg.key}">
                   <div>
-                    <div class="rot-card-head">
-                      <div class="rot-card-icon ${cfg.iconCls}" aria-hidden="true">${cfg.icon}</div>
-                      <span class="badge ${rPct === 100 && rTotalUnit > 0 ? 'badge-success' : 'badge-teal'}">%${rPct}</span>
+                    <div class="rot-card-head" style="align-items: center; gap: 12px;">
+                      <div style="display:flex; align-items:center; gap:11px; min-width:0; flex:1;">
+                        <div class="rot-card-icon ${cfg.iconCls}" aria-hidden="true" style="flex-shrink:0;">${cfg.icon}</div>
+                        <div style="min-width:0; text-align:left;">
+                          <div class="rot-card-title" style="margin:0; line-height:1.2;">${esc(cfg.title)}</div>
+                          <div class="rot-card-sub" style="margin:2px 0 0; line-height:1.3;">${esc(cfg.subtitle)}</div>
+                        </div>
+                      </div>
+                      <span class="badge ${rPct === 100 && rTotalUnit > 0 ? 'badge-success' : 'badge-teal'}" style="flex-shrink:0;">%${rPct}</span>
                     </div>
-                    <div class="rot-card-title mt-12">${esc(cfg.title)}</div>
-                    <div class="rot-card-sub">${esc(cfg.subtitle)}</div>
 
                     <div class="mt-12">
                       <div class="flex-between" style="font-size:0.75rem; font-weight:700; margin-bottom:5px; color:var(--text-muted);">
