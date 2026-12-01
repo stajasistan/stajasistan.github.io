@@ -10,7 +10,8 @@
   <meta name="theme-color" content="#146c5e" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#0b111d" media="(prefers-color-scheme: dark)" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23146c5e'/%3E%3Ctext x='64' y='78' text-anchor='middle' font-family='-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif' font-size='54' font-weight='800' fill='%23ffffff'%3ESA%3C/text%3E%3C/svg%3E" />
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23146c5e'/%3E%3Ctext x='64' y='78' text-anchor='middle' font-family='-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif' font-size='54' font-weight='800' fill='%23ffffff'%3ESA%3C/text%3E%3C/svg%3E" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
   <title>StajAsistan — Dönem 4 Klinik Staj Platformu</title>
   <style>
     /* ==========================================================================
@@ -9373,79 +9374,29 @@
     }
 
     function renderVeriTab(container) {
-      const counts = {
-        topics: appState.data.topics.length,
-        orals: appState.data.oralCards.length,
-        qs: appState.data.questions.length,
-        demoTotal:
-          appState.data.topics.filter(x => x.isDemo).length +
-          appState.data.oralCards.filter(x => x.isDemo).length +
-          appState.data.questions.filter(x => x.isDemo).length
-      };
+      const lecCount = (appState.data.lectures || []).length;
+      const topicCount = appState.data.topics.length;
 
       container.innerHTML = `
         <div class="section-header">
           <div>
-            <h2 class="section-title">Veri &amp; Modüler Paket Motoru</h2>
-            <p class="section-subtitle">Haftalık JSON çalışma paketlerini tek tıkla ekle veya telefon/iPad arası yedekle</p>
+            <h2 class="section-title">Yedekleme &amp; İlerleme</h2>
+            <p class="section-subtitle">Çalışıldı işaretlerini, tekrar listeni ve yanlış havuzunu cihazlar arasında taşı</p>
           </div>
           <div class="flex-wrap-gap">
-            <span class="badge badge-teal">${counts.topics} Konu</span>
-            <span class="badge badge-violet">${counts.orals} Sözlü Kartı</span>
-            <span class="badge badge-neutral">${counts.qs} Test Sorusu</span>
+            <span class="badge badge-neutral">${lecCount} Konu</span>
+            <span class="badge badge-teal">${topicCount} Bilgi Kartı</span>
           </div>
         </div>
 
         <div class="data-grid">
-          <!-- 1. Add New Study Package -->
+          <!-- 1. Cross-Device Sync -->
           <div class="card">
-            <h3 style="font-size: 1.02rem; font-weight: 800; margin-bottom: 6px;">📦 Yeni Çalışma Paketi Ekle (JSON)</h3>
-            <p class="text-muted mb-12">Yapay zekadan aldığın haftalık JSON paketini aşağıya yapıştır veya <code>.json</code> dosyası seç. Mevcut ilerlemen ve diğer stajlar asla silinmez; benzersiz <code>id</code> bazlı güvenle birleştirilir.</p>
-
-            <textarea id="jsonPackageInput" class="textarea-field" placeholder='{"topics": [...], "oralCards": [...], "questions": [...]}'></textarea>
-
-            <div class="flex-between mt-12">
-              <div class="flex-wrap-gap">
-                <button type="button" class="btn btn-primary" id="importJsonTextBtn">Paketi İçeri Aktar &amp; Birleştir</button>
-                <label class="btn btn-secondary" style="cursor:pointer;">
-                  📂 .json Dosyası Yükle
-                  <input type="file" id="importJsonFileInput" accept=".json,application/json" class="hidden" />
-                </label>
-              </div>
-              <button type="button" class="btn btn-secondary btn-sm" id="clearJsonBoxBtn">Temizle</button>
-            </div>
-
-            ${ui.importFeedback ? `
-              <div class="feedback-banner ${ui.importFeedback.type}">
-                ${esc(ui.importFeedback.message)}
-              </div>
-            ` : ''}
-          </div>
-
-          <!-- 2. View / Copy JSON Schema -->
-          <div class="card">
-            <div class="flex-between">
-              <div>
-                <h3 style="font-size: 1rem; font-weight: 800;">🧬 JSON Şablonunu Gör / Kopyala</h3>
-                <p class="text-muted">Yeni ders slaytlarını dönüştürürken kullanılacak standart veri şeması</p>
-              </div>
-              <div class="flex-wrap-gap">
-                <button type="button" class="btn btn-secondary btn-sm" id="toggleSchemaBtn">
-                  ${ui.schemaOpen ? 'Gizle ▲' : 'Şablonu Göster ▼'}
-                </button>
-                <button type="button" class="btn btn-primary btn-sm" id="copySchemaBtn">📋 Kopyala</button>
-              </div>
-            </div>
-            ${ui.schemaOpen ? `<pre class="code-preview mt-12">${esc(JSON_SCHEMA_EXAMPLE)}</pre>` : ''}
-          </div>
-
-          <!-- 3. Cross-Device Sync -->
-          <div class="card">
-            <h3 style="font-size: 1rem; font-weight: 800; margin-bottom: 6px;">🔄 Cihazlar Arası Senkronizasyon (Telefon / iPad / PC)</h3>
-            <p class="text-muted mb-12">Tüm ders paketlerini, çalışıldı işaretlerini, sözlü geçmişini ve yanlış havuzunu tek dosyada dışa aktar veya başka cihazdan geri yükle.</p>
+            <h3 style="font-size: 1rem; font-weight: 800; margin-bottom: 6px;">🔄 Telefon ↔ iPad İlerleme Taşıma</h3>
+            <p class="text-muted mb-12">Çalışıldı işaretlerini, tekrar listeni, sözlü geçmişini ve yanlış soru havuzunu tek dosyada dışa aktar veya başka cihazdan geri yükle.</p>
 
             <div class="flex-wrap-gap">
-              <button type="button" class="btn btn-primary" id="exportBackupBtn">⬇️ Tam Yedeği İndir (.json)</button>
+              <button type="button" class="btn btn-primary" id="exportBackupBtn">⬇️ İlerleme Yedeği İndir (.json)</button>
               <label class="btn btn-secondary" style="cursor:pointer;">
                 ⬆️ Yedekten Geri Yükle (.json)
                 <input type="file" id="restoreBackupInput" accept=".json,application/json" class="hidden" />
@@ -9453,89 +9404,19 @@
             </div>
           </div>
 
-          <!-- 4. Maintenance / Cleanup -->
+          <!-- 2. Reset Progress -->
           <div class="card">
-            <h3 style="font-size: 1rem; font-weight: 800; margin-bottom: 6px;">🧹 Veri Temizliği</h3>
-            <p class="text-muted mb-12">Kendi ders notlarını yüklemeye başladığında başlangıçtaki demo içerikleri tek tuşla temizleyebilirsin.</p>
+            <h3 style="font-size: 1rem; font-weight: 800; margin-bottom: 6px;">🧹 İlerlemeyi Sıfırla</h3>
+            <p class="text-muted mb-12">Tüm çalışıldı işaretlerini, yanlış havuzunu ve sözlü geçmişini temizleyip sıfırdan başlamak için kullanabilirsin.</p>
 
             <div class="flex-wrap-gap">
-              <button type="button" class="btn btn-amber-soft" id="clearDemoBtn" ${counts.demoTotal === 0 ? 'disabled' : ''}>
-                Demo Verileri Temizle (${counts.demoTotal} öğe)
-              </button>
               <button type="button" class="btn btn-danger-soft" id="resetAllDataBtn">
-                Tüm Veriyi Sıfırla (Fabrika Ayarı)
+                İlerlemeyi Sıfırla
               </button>
             </div>
           </div>
         </div>
       `;
-
-      // Bindings: Import JSON text
-      document.getElementById('importJsonTextBtn').addEventListener('click', () => {
-        const raw = document.getElementById('jsonPackageInput').value.trim();
-        if (!raw) {
-          ui.importFeedback = { type: 'error', message: 'Lütfen önce JSON metnini yapıştır.' };
-          render();
-          return;
-        }
-        try {
-          const parsed = JSON.parse(raw);
-          const s = mergeStudyPackage(parsed);
-          const parts = [];
-          if (s.topicsAdded || s.topicsUpdated) parts.push(`+${s.topicsAdded} Konu${s.topicsUpdated ? ` (${s.topicsUpdated} güncellendi)` : ''}`);
-          if (s.oralsAdded || s.oralsUpdated) parts.push(`+${s.oralsAdded} Sözlü Kartı${s.oralsUpdated ? ` (${s.oralsUpdated} güncellendi)` : ''}`);
-          if (s.qsAdded || s.qsUpdated) parts.push(`+${s.qsAdded} Soru${s.qsUpdated ? ` (${s.qsUpdated} güncellendi)` : ''}`);
-
-          ui.importFeedback = { type: 'success', message: `Başarıyla birleştirildi: ${parts.join(', ')}.` };
-          showToast('Yeni çalışma paketi eklendi!', 'success');
-          render();
-        } catch (err) {
-          ui.importFeedback = { type: 'error', message: `JSON Hatası: ${err.message}` };
-          render();
-        }
-      });
-
-      document.getElementById('clearJsonBoxBtn').addEventListener('click', () => {
-        const ta = document.getElementById('jsonPackageInput');
-        if (ta) ta.value = '';
-        ui.importFeedback = null;
-        render();
-      });
-
-      // Import JSON File
-      document.getElementById('importJsonFileInput').addEventListener('change', (e) => {
-        const file = e.target.files[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = () => {
-          try {
-            const parsed = JSON.parse(reader.result);
-            const s = mergeStudyPackage(parsed);
-            const parts = [];
-            if (s.topicsAdded || s.topicsUpdated) parts.push(`+${s.topicsAdded} Konu${s.topicsUpdated ? ` (${s.topicsUpdated} güncellendi)` : ''}`);
-            if (s.oralsAdded || s.oralsUpdated) parts.push(`+${s.oralsAdded} Sözlü Kartı${s.oralsUpdated ? ` (${s.oralsUpdated} güncellendi)` : ''}`);
-            if (s.qsAdded || s.qsUpdated) parts.push(`+${s.qsAdded} Soru${s.qsUpdated ? ` (${s.qsUpdated} güncellendi)` : ''}`);
-            ui.importFeedback = { type: 'success', message: `"${file.name}" içe aktarıldı: ${parts.join(', ')}.` };
-            showToast('Dosya başarıyla birleştirildi!', 'success');
-            render();
-          } catch (err) {
-            ui.importFeedback = { type: 'error', message: `Dosya okunamadı: ${err.message}` };
-            render();
-          }
-        };
-        reader.readAsText(file);
-      });
-
-      // Schema toggle & copy
-      document.getElementById('toggleSchemaBtn').addEventListener('click', () => {
-        ui.schemaOpen = !ui.schemaOpen;
-        render();
-      });
-
-      document.getElementById('copySchemaBtn').addEventListener('click', () => {
-        const ok = copyTextToClipboard(JSON_SCHEMA_EXAMPLE);
-        showToast(ok ? 'JSON şablonu panoya kopyalandı!' : 'Kopyalama başarısız, şablonu açıp seçebilirsin.', ok ? 'success' : 'error');
-      });
 
       // Backup Export & Restore
       document.getElementById('exportBackupBtn').addEventListener('click', exportFullBackup);
@@ -9548,11 +9429,11 @@
           try {
             const parsed = JSON.parse(reader.result);
             if (!parsed || !parsed.data || !parsed.progress) {
-              throw new Error('Bu dosya geçerli bir StajAsistan tam yedeği değil.');
+              throw new Error('Bu dosya geçerli bir StajAsistan yedeği değil.');
             }
             openConfirmModal({
               title: 'Yedekten Geri Yükle',
-              message: `"${file.name}" dosyasındaki tüm veriler ve ilerleme kayıtları bu cihazdaki mevcut verilerin üzerine yazılacak. Devam edilsin mi?`,
+              message: `"${file.name}" dosyasındaki ilerleme kayıtları bu cihazdaki mevcut kayıtların üzerine yazılacak. Devam edilsin mi?`,
               confirmText: 'Geri Yükle',
               confirmClass: 'btn-primary',
               onConfirm: () => {
@@ -9561,8 +9442,12 @@
                 ui.selectedTopicId = null;
                 ui.oralDeck = null;
                 ui.quizSession = null;
-                showToast('Tam yedek başarıyla geri yüklendi!', 'success');
+                showToast('İlerleme yedeği başarıyla geri yüklendi!', 'success');
                 render();
+                syncRemoteLecturesFromManifest();
+    if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
               }
             });
           } catch (err) {
@@ -9572,37 +9457,25 @@
         reader.readAsText(file);
       });
 
-      // Clear Demo Data
-      const clearDemoBtn = document.getElementById('clearDemoBtn');
-      if (clearDemoBtn) {
-        clearDemoBtn.addEventListener('click', () => {
-          openConfirmModal({
-            title: 'Demo Verileri Temizle',
-            message: 'Sadece başlangıçta yüklü gelen demo konular, sözlü kartları ve test soruları silinecek. Senin sonradan eklediğin tüm JSON paketleri korunacak. Onaylıyor musun?',
-            confirmText: 'Demoları Sil',
-            confirmClass: 'btn-danger',
-            onConfirm: clearDemoDataOnly
-          });
-        });
-      }
-
-      // Reset All Data
+      // Reset Progress
       document.getElementById('resetAllDataBtn').addEventListener('click', () => {
         openConfirmModal({
-          title: 'Tüm Veriyi Sıfırla',
-          message: 'Eklediğin tüm paketler, yanlış havuzun, sözlü puan geçmişin ve çalışıldı işaretlerin tamamen sıfırlanıp başlangıç demo durumuna dönülecek. Emin misin?',
-          confirmText: 'Her Şeyi Sıfırla',
+          title: 'İlerlemeyi Sıfırla',
+          message: 'Tüm çalışıldı işaretlerin, tekrar listen, yanlış havuzun ve sözlü geçmişin sıfırlanacak. Emin misin?',
+          confirmText: 'Sıfırla',
           confirmClass: 'btn-danger',
           onConfirm: () => {
             stopTimer();
             appState = createInitialState();
             saveState();
+            ui.selectedLectureId = null;
             ui.selectedTopicId = null;
+            ui.lectureCompleteView = false;
             ui.oralDeck = null;
             ui.quizSession = null;
-            ui.importFeedback = null;
-            showToast('Uygulama başlangıç durumuna sıfırlandı.');
+            showToast('İlerleme kayıtları sıfırlandı.');
             render();
+            syncRemoteLecturesFromManifest();
           }
         });
       });
